@@ -1,3 +1,38 @@
+## 🗂️ Data Modal
+
+```mermaid
+classDiagram
+    class Dataset {
+        string ID
+        string Name
+        *string Parent
+        string Version
+        string Description
+        []string UploadIds
+    }
+
+    class Upload {
+        string ID
+        []FileRef Files
+    }
+
+    class FileRef {
+        Provider Provider
+        string FileName
+        string Path
+    }
+
+    class Provider {
+        <<enum>>
+        +unknown
+        +filesystem
+    }
+
+    Dataset --> Upload : references by ID
+    Upload --> FileRef : has
+    FileRef --> Provider : uses
+```
+
 ## 💾 Storage Providers
 
 As the backplane can plug in a number of storage providers, the SDK routes all data through the API rather than implementing any business logic. To ensure atomicity, there is a two step process for creating a dataset. 
