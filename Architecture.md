@@ -1,3 +1,8 @@
+> [!WARNING]  
+> This page is designed for contributors to understand how various things work. They are purely implementation details. You do not need, nor should you rely on, the details if you're just using the SDKs.
+
+---
+
 ## 🗂️ Data Modal
 
 ```mermaid
